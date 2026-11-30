@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Matriz Atención App</title>
+<style>body{font-family:Segoe UI,Arial;background:white;margin:0;padding:16px}.wrap{max-width:800px;margin:0 auto}button{cursor:pointer}</style></head>
+<body><div class="wrap">
+<div style="background:#1e3a8a;color:white;border-radius:14px;padding:16px;text-align:center"><b style="font-size:18px">Matriz de Atención Priorizada</b><br>Por Nivel de Exigencia del familiar<br><small>Dr. Genni Aguilar</small></div>
+<h3 style="color:#1e3a8a;text-align:center">Clasificador rápido</h3>
+<p><b>1. ¿Qué necesita?</b><br>
+<button onclick="m2sel(1,'rapida')">Consulta rápida</button>
+<button onclick="m2sel(1,'operativa')">Duda operativa</button>
+<button onclick="m2sel(1,'tecnico')">Fallo recurrente / técnico</button>
+<button onclick="m2sel(1,'crisis')">Crisis / amenaza de baja</button></p>
+<p><b>2. ¿Cómo está el familiar?</b><br>
+<button onclick="m2sel(2,'tranquilo')">Tranquilo</button>
+<button onclick="m2sel(2,'molesto')">Molesto</button>
+<button onclick="m2sel(2,'frustrado')">Muy frustrado</button>
+<button onclick="m2sel(2,'crisis')">Muy molesto / crisis</button></p>
+<p><b>3. ¿Se resolvió antes?</b><br>
+<button onclick="m2sel(3,'si')">Sí</button>
+<button onclick="m2sel(3,'recurrente')">No, es recurrente</button>
+<button onclick="m2sel(3,'complejo')">No, es complejo</button></p>
+<p><b>4. ¿Necesita decisión / compensación?</b><br>
+<button onclick="m2sel(4,'no')">No</button>
+<button onclick="m2sel(4,'talvez')">Tal vez</button>
+<button onclick="m2sel(4,'si')">Sí</button></p>
+<button onclick="m2clasificar()" style="width:100%;padding:12px;background:#1e3a8a;color:white;font-weight:800;border:none;border-radius:10px">Clasificar Nivel →</button>
+<div id="m2resultado" style="margin:12px 0"></div>
+<div id="m2lista"></div>
+<p style="text-align:center"><a href="https://genniaguilar-bit.github.io/app-ana/matrices.html">🏠 Volver al Hub</a></p>
+</div>
+<script>
+var m2resp={};
+function m2sel(p,v){m2resp[p]=v;alert('Elegido: '+v);}
+var m2datos=[
+{n:0,t:"NIVEL 0 - AUTOSERVICIO",c:"#15803d",persona:"Bot / IA / Base de Conocimiento",sla:"Inmediato (< 1 min)",proto:"Respuestas automatizadas, guías paso a paso."},
+{n:1,t:"NIVEL 1 - SOPORTE GENERAL",c:"#1e3a8a",persona:"Agente Generalista",sla:"15 - 30 min",proto:"Escucha activa, resolución en primer contacto."},
+{n:2,t:"NIVEL 2 - SOPORTE ESPECIALIZADO",c:"#ea580c",persona:"Especialista Técnico / Senior",sla:"1 - 4 horas",proto:"Investigación profunda, soluciones personalizadas."},
+{n:3,t:"NIVEL 3 - ATENCIÓN CRÍTICA",c:"#dc2626",persona:"Supervisor / Gestor de Cuentas",sla:"< 15 min (Prioridad absoluta)",proto:"Llamada directa, contención, compensaciones. Avisar a supervisor de inmediato."}
+];
+function m2pintar(lista){var h="";for(var i=0;i<lista.length;i++){var d=lista[i];h+='<div style="border:2px solid '+d.c+';border-radius:12px;padding:12px;margin:8px 0"><b style="color:'+d.c+'">'+d.t+'</b><br><b>Persona:</b> '+d.persona+'<br><b>SLA:</b> '+d.sla+'<br><b>Protocolo:</b> '+d.proto+'</div>';}document.getElementById('m2lista').innerHTML=h;}
+function m2clasificar(){var r=m2resp;var nivel=0;if(r[1]==='crisis'||r[2]==='crisis'||r[4]==='si')nivel=3;else if(r[1]==='tecnico'||r[2]==='frustrado'||r[3]==='recurrente'||r[3]==='complejo')nivel=2;else if(r[1]==='operativa'||r[2]==='molesto')nivel=1;else nivel=0;var d=m2datos[nivel];document.getElementById('m2resultado').innerHTML='<div style="border:2px solid '+d.c+';border-radius:12px;padding:14px;background:#f8fafc"><b style="color:'+d.c+';font-size:16px">'+d.t+'</b><br><b>Persona:</b> '+d.persona+'<br><b>SLA:</b> '+d.sla+'<br><b>Protocolo:</b> '+d.proto+'</div>';m2pintar([d]);}
+m2pintar(m2datos);
+</script></body></html>
