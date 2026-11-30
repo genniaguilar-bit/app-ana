@@ -38,5 +38,5 @@ var m2datos=[
 ];
 function m2pintar(lista){var h="";for(var i=0;i<lista.length;i++){var d=lista[i];h+='<div style="border:2px solid '+d.c+';border-radius:12px;padding:12px;margin:8px 0"><b style="color:'+d.c+'">'+d.t+'</b><br><b>Persona:</b> '+d.persona+'<br><b>SLA:</b> '+d.sla+'<br><b>Protocolo:</b> '+d.proto+'</div>';}document.getElementById('m2lista').innerHTML=h;}
 function m2clasificar(){var r=m2resp;var nivel=0;if(r[1]==='crisis'||r[2]==='crisis'||r[4]==='si')nivel=3;else if(r[1]==='tecnico'||r[2]==='frustrado'||r[3]==='recurrente'||r[3]==='complejo')nivel=2;else if(r[1]==='operativa'||r[2]==='molesto')nivel=1;else nivel=0;var d=m2datos[nivel];document.getElementById('m2resultado').innerHTML='<div style="border:2px solid '+d.c+';border-radius:12px;padding:14px;background:#f8fafc"><b style="color:'+d.c+';font-size:16px">'+d.t+'</b><br><b>Persona:</b> '+d.persona+'<br><b>SLA:</b> '+d.sla+'<br><b>Protocolo:</b> '+d.proto+'</div>';m2pintar([d]);}
-m2pintar(m2datos);
+document.getElementById('m2lista').innerHTML = '';
 </script></body></html>
